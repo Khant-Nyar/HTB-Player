@@ -1,0 +1,50 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "theme": {
+        "name": "matrix"
+    },
+    "default_agent": "HTB-Player",
+    "permissions": [
+    ],
+    "watcher": {
+        "ignore": ["**/evidence/**", "**/recon/**", "**/analysis/**", "**/flags.local"]
+    },
+    "mcp": {
+        "servers": {
+            "htb": {
+                // "type": "local",
+                // "cwd": ".",
+                // "command": ["docker", "run", "--rm", "-i", "--init", "--env-file", ".env", "htb-mcp-server:local"],
+                // "protocol": "legacy",
+                // "disabled": false
+            }
+        }
+    },
+    "provider": {
+        "omlx": {
+            "npm": "@ai-sdk/openai-compatible",
+            "name": "oMLX",
+            "options": {
+                "baseURL": "http://127.0.0.1:18000/v1",
+                "apiKey": "sk-omlx-yuMofFkXNQ24TC1VBjA9mDgk"
+            },
+            "models": {
+                "Frost-Cyber-Mini-1.0-MLX": {
+                    "name": "Frost-Cyber-Mini",
+                    "modalities": {
+                        "input": [
+                            "text"
+                        ],
+                        "output": [
+                            "text"
+                        ]
+                    },
+                    "limit": {
+                        "context": 262144,
+                        "output": 32768
+                    }
+                }
+            }
+        }
+    }
+}

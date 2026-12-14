@@ -1,0 +1,261 @@
+{
+  "main": {
+    "id": "8fd6dc4f384114a0",
+    "type": "split",
+    "children": [
+      {
+        "id": "8b12d81b69fb21d5",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "10457644b60a24bf",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "challenges/Acknowledge the corn/Acknowledge the corn.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Acknowledge the corn"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "70cf5952525f2f8c",
+    "type": "split",
+    "children": [
+      {
+        "id": "6218142a4318caf0",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "85b7c97f15055439",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "c875e68c46816f35",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": true,
+                "explainSearch": true,
+                "collapseAll": false,
+                "extraContext": true,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "98a37145cd39c6ba",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 230.99609375
+  },
+  "right": {
+    "id": "46165fadf0cadbbf",
+    "type": "split",
+    "children": [
+      {
+        "id": "0e0dd4d2d1cd5eed",
+        "type": "tabs",
+        "dimension": 55.55555555555556,
+        "children": [
+          {
+            "id": "c972b88559772418",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "_templates/labs/pro-lab.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "4cacfcee9b1945da",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "_templates/labs/pro-lab.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "f54b593b499f9652",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "alphabetical",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "6072523e37210475",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "68d8daee8723b7aa",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "challenges/Acknowledge the corn/Acknowledge the corn.md",
+                "followCursor": false,
+                "showSearch": true,
+                "searchQuery": "Pali"
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ],
+        "currentTab": 4
+      },
+      {
+        "id": "75037326ba6deb34",
+        "type": "tabs",
+        "dimension": 44.44444444444444,
+        "children": [
+          {
+            "id": "ed6e0315d2d50fd3",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 370.63671875
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": true,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false,
+      "graph:Open graph view": false,
+      "obsidian-local-images-plus:Local Images Plus  0.16.4\r\nLocalize attachments (plugin folder)": false,
+      "templater-obsidian:Templater": false
+    }
+  },
+  "active": "10457644b60a24bf",
+  "lastOpenFiles": [
+    "_templates/SetUpNewDir.md",
+    "_templates/UserManual.md",
+    "machines/Abducted/Abducted.md",
+    "INDEX.md",
+    "machines/hercules.md",
+    "machines/Layover/Layover.md.md",
+    "machines/Layover/recon",
+    "machines/Layover/logs",
+    "machines/Layover/loots",
+    "machines/Layover/exploits",
+    "machines/Layover",
+    "_templates/labs/challenge.md",
+    "_templates/labs/machine.md",
+    "_templates/labs/pro-lab.md",
+    "_templates/labs/recon.md",
+    "_templates/snippets/Target.md",
+    "_templates/snippets/Flag.md",
+    "_templates/snippets/Finding.md",
+    "_templates/snippets/Exploit.md",
+    "_templates/snippets/Credentials.md",
+    "_templates/snippets/Command Log.md",
+    "_templates/snippets/Callout.md",
+    "_templates/InitWriteUp.md",
+    "_templates/Playground.md",
+    "challenges/Kryptor 2/Kryptor 2.md",
+    "machines/Untitled",
+    "challenges/INDEX.md",
+    "machines/Scaffold 1/Scaffold.md",
+    "machines/Scaffold/Scaffold.md",
+    "machines/Pirate/Pirate.md",
+    "machines/Scaffold/logs/somelog.md",
+    "machines/Scaffold 1",
+    "machines/_attachments",
+    "machines/01-Example Certified.md",
+    "Untitled.canvas",
+    "machines/Scaffold/_attachments/ae44042cab1ccaa512c530d1a0554bbf_MD5.jpg",
+    "machines/Scaffold/_attachments/Pasted image 20260908130929.png",
+    "machines/Scaffold/_attachments/8439bba1d37793862ec7409a875dc817_MD5.jpg",
+    "machines/Scaffold/_attachments/Pasted image 20260908130827.png",
+    "machines/Scaffold/_attachments",
+    "machines/Scaffold/recon",
+    "challenges/scada_ics/_attachments/dbe45e4b3cc95346377495d3f5855069_MD5.png",
+    "challenges/scada_ics/_attachments/621613ccde5b819d2e9268fef14f4222_MD5.png",
+    "challenges/scada_ics/_attachments/b361768593f28d7f38cc9cde545a033b_MD5.png",
+    "challenges/scada_ics/_attachments/7e74081d85452426a5f88cea1c964599_MD5.png",
+    "challenges/scada_ics/_attachments/d50a9d2c699aec7271e89ebb6f7240af_MD5.png",
+    "challenges/Spookifier/_attachments/Pasted image 20260904202609.png"
+  ]
+}
