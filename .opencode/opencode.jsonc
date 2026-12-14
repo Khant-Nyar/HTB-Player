@@ -17,6 +17,13 @@
                 // "command": ["docker", "run", "--rm", "-i", "--init", "--env-file", ".env", "htb-mcp-server:local"],
                 // "protocol": "legacy",
                 // "disabled": false
+            },
+            "kali_mcp": {
+                "type": "local",
+                "cwd": ".",
+                "command": ["docker", "run", "--rm", "-i", "--init", "--env-file", ".env", "kali-mcp-server:local"],
+                "protocol": "legacy",
+                "disabled": false
             }
         }
     },
