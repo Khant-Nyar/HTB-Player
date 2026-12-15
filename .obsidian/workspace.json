@@ -11,14 +11,10 @@
             "id": "10457644b60a24bf",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "challenges/Acknowledge the corn/Acknowledge the corn.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "Acknowledge the corn"
+              "title": "New tab"
             }
           }
         ]
@@ -162,10 +158,9 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "challenges/Acknowledge the corn/Acknowledge the corn.md",
                 "followCursor": false,
                 "showSearch": true,
-                "searchQuery": "Pali"
+                "searchQuery": ""
               },
               "icon": "lucide-list",
               "title": "Outline"
@@ -208,19 +203,34 @@
       "templater-obsidian:Templater": false
     }
   },
-  "active": "10457644b60a24bf",
+  "active": "85b7c97f15055439",
   "lastOpenFiles": [
+    "machines/active-machines.md",
+    "knowledge/workflow-decision-trees.md",
+    "knowledge/architecture.md",
+    "_templates/machines/README-template.md",
+    "_templates/challenges/README-template.md",
+    "knowledge/README.md",
+    "knowledge/mcp-agent-mapping.md",
+    "knowledge/agent-skill-mapping.md",
+    "_templates/evidence",
+    "_templates/machines",
+    "_templates/challenges",
+    "knowledge/windows",
+    "knowledge/web",
+    "knowledge/tools",
+    "knowledge/networking",
+    "knowledge/privilege-escalation",
+    "knowledge/active-directory",
+    "knowledge/linux",
+    "challenges/progress.md",
+    "machines/progress.md",
     "_templates/SetUpNewDir.md",
     "_templates/UserManual.md",
     "machines/Abducted/Abducted.md",
     "INDEX.md",
     "machines/hercules.md",
     "machines/Layover/Layover.md.md",
-    "machines/Layover/recon",
-    "machines/Layover/logs",
-    "machines/Layover/loots",
-    "machines/Layover/exploits",
-    "machines/Layover",
     "_templates/labs/challenge.md",
     "_templates/labs/machine.md",
     "_templates/labs/pro-lab.md",
@@ -231,26 +241,11 @@
     "_templates/snippets/Exploit.md",
     "_templates/snippets/Credentials.md",
     "_templates/snippets/Command Log.md",
-    "_templates/snippets/Callout.md",
-    "_templates/InitWriteUp.md",
-    "_templates/Playground.md",
-    "challenges/Kryptor 2/Kryptor 2.md",
-    "machines/Untitled",
-    "challenges/INDEX.md",
-    "machines/Scaffold 1/Scaffold.md",
-    "machines/Scaffold/Scaffold.md",
-    "machines/Pirate/Pirate.md",
-    "machines/Scaffold/logs/somelog.md",
-    "machines/Scaffold 1",
-    "machines/_attachments",
-    "machines/01-Example Certified.md",
     "Untitled.canvas",
     "machines/Scaffold/_attachments/ae44042cab1ccaa512c530d1a0554bbf_MD5.jpg",
     "machines/Scaffold/_attachments/Pasted image 20260908130929.png",
     "machines/Scaffold/_attachments/8439bba1d37793862ec7409a875dc817_MD5.jpg",
     "machines/Scaffold/_attachments/Pasted image 20260908130827.png",
-    "machines/Scaffold/_attachments",
-    "machines/Scaffold/recon",
     "challenges/scada_ics/_attachments/dbe45e4b3cc95346377495d3f5855069_MD5.png",
     "challenges/scada_ics/_attachments/621613ccde5b819d2e9268fef14f4222_MD5.png",
     "challenges/scada_ics/_attachments/b361768593f28d7f38cc9cde545a033b_MD5.png",

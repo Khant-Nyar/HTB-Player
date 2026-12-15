@@ -1,0 +1,10 @@
+
+{
+  "files.exclude": {
+    "**/.obsidian": true
+  },
+  "search.exclude": {
+    "**/.obsidian": true
+  },
+  "explorer.excludeGitIgnore": false
+}
