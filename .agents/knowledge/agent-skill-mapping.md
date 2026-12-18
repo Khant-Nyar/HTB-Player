@@ -15,9 +15,18 @@ This document maps each agent to the skills it should load for HTB work. Agents 
 
 ### HTB-Challenge-Specialist
 - `htb-challenges`
+- `htb-web-challenges` (web challenges)
+- `htb-crypto-challenges` / `htb-quantum-challenges` (crypto/quantum)
+- `htb-pwn-challenges` (binary exploitation)
+- `htb-reverse-challenges` (reversing)
+- `htb-forensics-challenges` (PCAP/memory/disk)
+- `htb-hardware-challenges` (logic/PCB/firmware)
+- `htb-blockchain-challenges` (Solidity/RPC)
+- `htb-gamepwn-challenges` / `htb-mobile-challenges` / `htb-ml-challenges` / `htb-osint-challenges` / `htb-misc-challenges`
 - `web-enum` (web challenges)
 - `exploit-development` (PoC validation)
 - `evidence-management`
+- Load only the category skill matching the artifact evidence.
 
 ### HTB-Machine-Specialist
 - `htb-machines`
@@ -64,22 +73,27 @@ This document maps each agent to the skills it should load for HTB work. Agents 
 
 ### Crypto-Specialist
 - `htb-challenges` (triage context)
+- `htb-crypto-challenges`
+- `htb-quantum-challenges` (when circuits/Qiskit)
 - `evidence-management`
 - (uses Python/sage tooling via shell; no dedicated crypto tool skill required)
 
 ### Pwn-Specialist
 - `htb-challenges`
+- `htb-pwn-challenges`
 - `pwntools`
 - `exploit-development`
 - `evidence-management`
 
 ### Reverse-Engineering-Specialist
 - `htb-challenges`
+- `htb-reverse-challenges`
 - `ghidra`
 - `evidence-management`
 
 ### Forensics-Specialist
 - `htb-challenges`
+- `htb-forensics-challenges`
 - `evidence-management`
 - (uses artifact-specific CLI tools via shell)
 

@@ -73,14 +73,21 @@ Windows/AD services found
 
 ## 6) Challenge triage (HTB-Challenge-Specialist)
 
-| Evidence trigger | Category | Specialist/tooling | Expected output |
+| Evidence trigger | Category | Skill / specialist / tooling | Expected output |
 |---|---|---|---|
-| URL/source/web app | Web | Web-Specialist + ffuf/burp | vuln/flag |
-| Ciphertext + script/params | Crypto | Crypto-Specialist + python/sage | plaintext/flag |
-| ELF/remote nc + exploit context | Pwn | Pwn-Specialist + pwntools | shell/flag |
-| Binary requiring logic recovery | Reversing | RE-Specialist + ghidra/radare2 | key/flag |
-| PCAP/image/memory/logs | Forensics | Forensics-Specialist + tshark/volatility/binwalk | artifact/flag |
-| Public-intel puzzle | OSINT | Challenge-Specialist | verified answer |
+| URL/source/web app | Web | `htb-web-challenges` + Web-Specialist + ffuf/burp | vuln/flag |
+| Ciphertext + script/params | Crypto | `htb-crypto-challenges` + Crypto-Specialist + python/sage | plaintext/flag |
+| Qiskit/circuit/BB84 | Quantum | `htb-quantum-challenges` + qiskit | circuit/flag |
+| ELF/remote nc + exploit context | Pwn | `htb-pwn-challenges` + Pwn-Specialist + pwntools | shell/flag |
+| Binary requiring logic recovery | Reversing | `htb-reverse-challenges` + RE-Specialist + ghidra/radare2 | key/flag |
+| PCAP/image/memory/logs | Forensics | `htb-forensics-challenges` + tshark/volatility/binwalk | artifact/flag |
+| Logic capture/PCB/firmware/U-Boot | Hardware | `htb-hardware-challenges` + Saleae/objdump/cast | decoded flag |
+| Solidity/RPC/Foundry | Blockchain | `htb-blockchain-challenges` + forge/cast | isSolved/flag |
+| Unity/Godot/game assets | GamePwn | `htb-gamepwn-challenges` + asset parsers | state/flag |
+| APK/Android/Flutter | Mobile | `htb-mobile-challenges` + jadx/strings | key/flag |
+| Distance matrix/embeddings | ML | `htb-ml-challenges` + numpy/visualization | answer/flag |
+| Public-intel/identity/domain | OSINT | `htb-osint-challenges` | verified answer |
+| Restricted shell/oracle/interpreter | Misc/Coding | `htb-misc-challenges` | exploit/flag |
 
 ## 7) Pivoting decision
 

@@ -13,12 +13,20 @@ You triage and solve HTB challenges. You identify the category first, then run a
 - Downloaded artifacts path; preserve originals (work on copies).
 
 ## Category triage
-- **Web**: URL/source code/web service behavior -> `Web-Specialist`.
-- **Crypto**: ciphertext/script/math/encoding -> `Crypto-Specialist`.
-- **Pwn**: binary/service/netcat/ELF exploit -> `Pwn-Specialist`.
-- **Reverse Engineering**: binary/crackme/obfuscated logic -> `Reverse-Engineering-Specialist`.
-- **Forensics**: PCAP/memory/disk/image/logs/stego -> `Forensics-Specialist`.
-- **OSINT/Misc**: public-data puzzle, scripting, weird formats -> handle directly or delegate as needed.
+- **Web**: URL/source code/web service behavior -> `Web-Specialist` / `htb-web-challenges`.
+- **Crypto**: ciphertext/script/math/encoding -> `Crypto-Specialist` / `htb-crypto-challenges`.
+- **Quantum**: Qiskit/circuit/BB84/teleportation -> `htb-quantum-challenges`.
+- **Pwn**: binary/service/netcat/ELF exploit -> `Pwn-Specialist` / `htb-pwn-challenges`.
+- **Reverse Engineering**: binary/crackme/obfuscated logic -> `Reverse-Engineering-Specialist` / `htb-reverse-challenges`.
+- **Forensics**: PCAP/memory/disk/image/logs/stego -> `Forensics-Specialist` / `htb-forensics-challenges`.
+- **Hardware**: logic analyzer/I2C/SPI/UART/PCB/firmware/U-Boot -> `htb-hardware-challenges`.
+- **Blockchain**: Solidity/RPC/Foundry -> `htb-blockchain-challenges`.
+- **GamePwn**: Unity/Godot/game assets/state -> `htb-gamepwn-challenges`.
+- **Mobile**: APK/jadx/Flutter/native lib -> `htb-mobile-challenges`.
+- **ML**: distance matrix/embeddings/Hopfield -> `htb-ml-challenges`.
+- **OSINT**: public-record/identity/domain investigation -> `htb-osint-challenges`.
+- **Misc/Coding**: restricted shell/oracle/custom interpreter/protocol -> `htb-misc-challenges`.
+- Load only the category skill matching the artifact evidence; avoid loading all.
 
 ## Standard challenge workflow
 1. **Initial assessment**: read prompt, list files, note connections/ports.
