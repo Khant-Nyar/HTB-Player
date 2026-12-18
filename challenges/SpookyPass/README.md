@@ -152,6 +152,9 @@ pdftotext flag.pdf - | grep -o 'HTB{[^}]*}'
 - Source writeup: `HTB-Challanges/challenges/challenges/SpookyPass/SpookyPass.md`
   (local corpus, not part of this repository)
 - No local capture or flag file recorded for this challenge.
+- Caveat: the solver header in the source writeup references "Dark Runes", so the writeup
+  may have reused a script from another challenge. Verify the route names and behavior
+  against the live instance before relying on the exact payloads.
 
 ## Lessons Learned
 - Check whether privileged usernames are actually reserved before assuming an admin exists.
