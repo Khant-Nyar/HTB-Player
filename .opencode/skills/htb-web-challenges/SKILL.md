@@ -17,7 +17,7 @@ curl -i http://target/
 curl -s http://target/robots.txt
 # if source provided:
 find src -type f | head -60
-grep -rnE 'eval|exec|system|render|readFile|child_process|includes|test\(|createTemplate' src/
+grep -rnE 'eval|exec|system|render|readFile|child_process|includes|test\(|createTemplate|execSync|require\(' src/
 ```
 Stack fingerprint: Next.js (App Router/pages), Flask/Werkzeug, Symfony/Twig, Fastify/Fastify-Next, React/React2Shell. Map endpoints, params, auth, upload.
 
@@ -25,18 +25,18 @@ Stack fingerprint: Next.js (App Router/pages), Flask/Werkzeug, Symfony/Twig, Fas
 
 | Evidence | Technique |
 |---|---|
-| Client JS fetches game/config API | Inspect `/api/options` etc. for hidden `secret` command leaked to client (`Flag Command`) |
-| UPnP/IGD `rootDesc.xml` | Enumerate SOAP actions; call `GetPassword`/`GetUserName`; use password as header for diagnostic service; inject `TargetHost` command (`Plug & Pray`) |
-| Next.js API `/api/*` with regex check | Multiline regex `/^[0-9]+$/m` bypassed with array param containing newline; `Array.prototype.includes` checks elements not substrings; `slice(0,N)` truncates `.png` suffix (`NextPath`) |
-| `createTemplate`/user input in template | SSTI; probe `{{7*7}}`; read version; bypass PHP `disable_functions` with Twig `|map("file_put_contents")` + `.htaccess` + CGI (`JerryTok`) |
-| Flask upload + `os.path.join` | Filename path traversal `../`; bypass weak extension blacklist; same-request import side effect (`olefile.so` on `sys.path` -> Pillow plugin) (`Resizer`) |
-| React2Shell (CVE-2025-55182) | Multipart Flight payload to RSC endpoint; read `/app/flag.txt` (`ReactOOPS`) |
-| Fastify query parsing | Duplicate query params -> type confusion (array vs string); XPath/SQLi via param (`TreaPortal`) |
-| Express/Next query param injection | Parameter pollution / array coercion; bypass `includes`/regex |
-| Reflected/stored input in bot page | XSS with nonce reuse -> force bot report -> referrer leak via policy + meta refresh (`Nomad Notes`) |
-| Race / cache conditions | Bot + cache race; synchronize state transitions (`SocratesPanel`) |
-| Path traversal / LFI | Read source/config; check wrappers; filter then char-by-char (`NextPath`) |
-| Prototype pollution | Inspect merge/assign of JSON/user input; verify sink |
+| Client JS fetches game/config API | Inspect `/api/options` etc. for hidden `secret`/`command` fields leaked to the client; the "win" command may be shipped in JS |
+| UPnP/IGD `rootDesc.xml` | Enumerate SOAP actions from the device description; call `GetPassword`/`GetUserName`; use the password as a header for a diagnostic service; inject `TargetHost` as command injection |
+| Next.js API `/api/*` with regex check | Multiline regex `/^[0-9]+$/m` bypassed with an array query param containing newline; `Array.prototype.includes` checks elements not substrings; `slice(0,N)` truncates a `.png` suffix (use repeated `id` param to iterate/pick) |
+| `createTemplate`/user input in template | SSTI; probe `{{7*7}}`; read engine version; bypass PHP `disable_functions` with Twig `|map("file_put_contents")` + `.htaccess` + CGI script; chain `map("chmod")` before requesting the CGI |
+| Flask upload + `os.path.join` | Filename path traversal `../`; bypass weak extension blacklist; same-request import side effect (`olefile.so` on `sys.path` -> Pillow plugin import) |
+| React2Shell (CVE-2025-55182) | Multipart Flight payload to the RSC endpoint with `name=1` and value `"$@0"`; read `/app/flag.txt` via response |
+| Fastify query parsing | Duplicate query params -> type confusion (array vs string); XPath/SQLi via param; bypass `includes`/`typeof` checks with array coercion |
+| Express/Next query param injection | Parameter pollution / array coercion; bypass `includes`/regex with repeated params |
+| Reflected/stored input in bot page | XSS with nonce reuse -> force bot report -> referrer leak via injected policy + meta refresh; collector captures the Referer URL |
+| Race / cache conditions | Bot + cache race; synchronize state transitions; retry the winning request |
+| Path traversal / LFI | Read source/config; check wrappers (`php://filter`, `/proc/self/environ`); encode `../` variants; filter then char-by-char |
+| Prototype pollution | Inspect merge/assign of JSON/user input; verify sink (`child_process`/EJS render) |
 | open redirect / SSRF | Trace URL fetch params; confirm with OOB/response difference |
 
 ## Workflow
@@ -46,6 +46,19 @@ Stack fingerprint: Next.js (App Router/pages), Flask/Werkzeug, Symfony/Twig, Fas
 4. **Chain** if needed (leak -> auth -> sink -> flag).
 5. **Validate** flag from response; save solver/requests under `exploit/`.
 
+## Useful commands
+
+```bash
+# Twig SSTI probe
+curl -s -X POST http://target/ -H 'Content-Type: application/json' \
+  -d '{"location":"{{7*7}}"}'          # -> "49" reveals SSTI
+# Next.js array param bypass with newline
+curl -s 'http://target/api/path?id=1%0A&id=payload.png'
+# React2Shell proof
+curl -s -X POST 'http://target/' -H 'Content-Type: multipart/form-data; boundary=X' \
+  --data-binary $'--X\r\nContent-Disposition: form-data; name="1"\r\n\r\n"$@0"\r\n--X--\r\n'
+```
+
 ## Pitfalls
 - Regex `m` flag changes `^`/`$` to line boundaries; arrays coerce differently in JS.
 - `.htacess` typo vs `.htaccess`; `AllowOverride` must be enabled in target.
@@ -53,6 +66,7 @@ Stack fingerprint: Next.js (App Router/pages), Flask/Werkzeug, Symfony/Twig, Fas
 - Uploaded file execution may be triggered in the same request (`Image.open` -> plugin import).
 - Race conditions and bot/XSS chains need timing and a reachable callback/collector; verify leak path.
 - Don't report client-side-only "secrets" unless they unlock a real flow.
+- Next.js caches/route handlers may normalize query arrays differently across versions; verify with raw requests.
 
 ## Output
 Endpoint, vuln class, request/payload, evidence, flag (confirmed), confidence.

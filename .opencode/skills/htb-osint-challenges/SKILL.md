@@ -19,7 +19,7 @@ Use when the challenge asks to identify a person/domain/account from public info
 
 | Evidence | Pivot |
 |---|---|
-| Username/handle | Cross-platform search (same handle), profile metadata, linked accounts |
+| Username/handle | Cross-platform search (same handle), profile metadata, linked accounts; check archived snapshots |
 | Email address | Breach/account existence checks (authorized public), domain MX/WHOIS, gravatar |
 | Domain | WHOIS registrar/registrant/dates/nameservers, DNS records (A/MX/TXT/SPF) |
 | Social profile | Handle, bio, location, timeline posts, photo/header attribution |
@@ -33,12 +33,21 @@ Use when the challenge asks to identify a person/domain/account from public info
 4. Answer questions via the provided API/UI; capture responses.
 5. Record exact answers and flag if returned.
 
+## Useful commands
+
+```bash
+whois example.com | grep -Ei 'registrar|created|expir|name server|registrant'
+dig example.com MX +short; dig example.com TXT +short
+curl -s "https://web.archive.org/cdx/search/cdx?url=example.com*&output=json&limit=50"
+```
+
 ## Pitfalls
 - Do not impersonate/login to private accounts; only public data.
 - Account name collisions (same handle, different people) — verify with linked evidence.
 - WHOIS date format/registrar names must match exact expected answer strings.
-- Case/format mismatches in submitted answers (`TreaPortal`-style checks are elsewhere; OSINT answers often exact strings).
+- Case/format mismatches in submitted answers (many checks are exact-match, case-sensitive).
 - Several challenges require all sub-answers correct before flag is released.
+- Store the source URL + capture time for every claim — answers are graded on exact values.
 
 ## Output
 Evidence chain (URLs, records), answers submitted, verification response, flag if confirmed, confidence.

@@ -19,13 +19,14 @@ Use when a challenge is a coding/algorithmic task, a restricted shell/sandbox, a
 ## Technique map
 
 ### Restricted bash shell (no letters / limited charset)
-- Allowed regex blacklist/whitelist is the whole game. Reproduce it locally and test candidate commands.
-- Generate digits without digits: `$(())` -> `0`, `$((! $(()) ))` -> `1`; concatenation in arithmetic context builds larger numbers.
-- Reach `$0` without typing `0`: `__=$(())` then `${!__}` (indirect expansion) -> script path (`/home/.../broken_shell.sh`) which is a source of letters.
+- The allowed regex (blacklist/whitelist) is the whole game. Reproduce it locally and test candidate commands.
+- Generate digits without digits: `$(())` -> `0`, `$((! $(()) ))` -> `1`; concatenation in arithmetic context builds larger numbers (`$(($(())...))`).
+- Reach `$0` without typing `0`: `__=$(())` then `${!__}` (indirect expansion) -> script path, which is a source of letters.
 - Extract characters with `${var:offset:length}`; offsets can be built from the generated numbers.
 - Avoid relying on `$_` (auto-reset after commands); use `__`.
-- Combine extracted chars to build `ls`, `nl`, `cat`, `?` globs, redirections.
-- Corpus: Broken Shell, Utterly Broken Shell.
+- Combine extracted chars to build `ls`, `nl`, `cat`, `?` globs, redirections (e.g. build `cat$IFS/flag*` char by char).
+- To assemble a command string: use `${var}` concatenation and `eval`/`.` if permitted; pipe through `$0` or `sh` built from individual chars.
+- Test in the same shell interpreter (`bash`) with the exact regex applied via `[[ $cmd =~ $re ]]`.
 
 ### Python filter / oracle puzzles
 - Read every condition carefully; look for language edge cases:
@@ -33,21 +34,27 @@ Use when a challenge is a coding/algorithmic task, a restricted shell/sandbox, a
   - Out-of-range indices silently skipped -> control constructed string length.
   - `randrange` stream reuse between code paths -> correlate outputs.
   - `isdigit()` accepts unicode digits / signs depending on call.
+  - `eval`/`exec` of restricted builtins; `().__class__.__base__.__subclasses__()` if available.
+  - Type confusion (`True == 1`, `1 == 1.0`), duplicate dict keys, `zip` truncation.
 - Build a solver that enumerates/queries the oracle, not brute force blindly.
-- Corpus: PyDome.
+- If an oracle leaks bit-by-bit (e.g. comparison/timing/error), script iterative recovery and verify each step.
 
 ### Custom interpreter / protocol
-- Forth-like VM: find builtin that runs shell (`system`), then supply command (`Forklifts R Us`).
-- CCSDS/telemetry frames: build header (SCID/VCID/APID), CRC (CRC-16/CCITT-FALSE), payload opcodes; send via TCP (`Echoes in Orbit`, `No Errors`).
-- Grid/puzzle games: implement deterministic solver; interact with service.
+- Forth-like VM: find a builtin that runs shell commands (`system`), then supply the command string (often via `s" ..." system`); check the stack state before calling.
+- CCSDS/telemetry frames: build header (SCID/VCID/APID + length), CRC (CRC-16/CCITT-FALSE — verify init/poly/reflect), payload opcodes; send via TCP.
+- Grid/puzzle games: implement a deterministic solver; interact with the service step-by-step.
+- Check endianness and padding of frame headers (CCSDS: 6-byte primary header, 16-bit big-endian fields).
+- Protocol replay: capture a valid frame/response, mutate one field, resend; inspect error behaviour for oracles.
 
 ### Encoding / crypto-adjacent misc
-- Layer peeling: identify base64/hex/zlib/gzip/xor/rot; verify each decode step (`PyDome`, `Lost in Hyperspace`, `Broken Shell`).
-- Look for file-type magic/appendages; `binwalk`, `strings`.
+- Layer peeling: identify base64/hex/zlib/gzip/xor/rot; verify each decode step prints expected magic bytes.
+- Look for file-type magic/appendages; `binwalk`, `strings`, `xxd` the head/tail.
+- Check for reversed strings, URL-encoding, HTML entities, and non-printable obfuscation.
 
 ### Coding challenges
-- Understand I/O format; implement efficient algorithm; test edge cases.
-- Corpus: Chaogen, Uplink.
+- Understand I/O format; implement an efficient algorithm; test edge cases.
+- Watch for huge input sizes -> use `sys.stdin.buffer.read()`, avoid `O(n^2)`.
+- Validate output format exactly (casing, whitespace, trailing newline).
 
 ## Workflow
 1. Extract exact constraints/algorithm from source/prompt.
@@ -61,6 +68,7 @@ Use when a challenge is a coding/algorithmic task, a restricted shell/sandbox, a
 - Regex whitelist vs blacklist semantics; test the exact pattern.
 - Answer format may require exact casing/length.
 - Protocol endianness/CRC variant must be exact.
+- Locale/encoding (Unicode) can silently change comparisons; normalize inputs.
 - Always confirm with live verification before recording a flag.
 
 ## Output
